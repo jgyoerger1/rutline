@@ -29,7 +29,8 @@ on:
         default: false
 
 concurrency:
-  group: ios-${{ github.ref }}
+  # Pushes and manual uploads get separate groups: a push-triggered compile must not cancel a TestFlight upload (it did, twice, on 2026-12-16)
+  group: ios-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 env:
