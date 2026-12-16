@@ -12,7 +12,7 @@ personal contact details. Business case lives in a separate private repo (rutlin
   `jgyoerger1.github.io/rutline` redirects there. Privacy/support pages: `public/privacy.html`, `public/support.html`.
 - iOS: Capacitor shell, bundle id `com.jordanyoerger.rutline`, iPhone only. In **TestFlight** (1.0.0 first upload
   2026-10-25; 1.1.0 uploaded 2026-10-28 with in-app purchase; 1.1.1, 1.1.2 and 1.1.3 uploaded 2026-10-30; 1.1.4 and 1.1.5 (first build with the Esri key) uploaded 2026-11-01; **1.1.6** (keyboard fix: Keyboard resize 'native', sign-in and sheet fields stay above the keyboard) uploaded 2026-11-04). **App Store version 1.0 (build 51 = 1.1.6) with the Rutline Pro subscription APPROVED by App Review, submission of 2026-11-16; Manual release, so it goes live when Jordan clicks Release This Version in App Store Connect.** The next store version must be numbered above 1.0 (use the package.json version).
-- Version lives in `package.json` (`1.2.0`, the 3D ground release; not yet uploaded); iOS build number = GitHub Actions run number.
+- Version lives in `package.json` (`1.2.0`, the 3D ground release: TestFlight build 59 uploaded 2026-12-16); iOS build number = GitHub Actions run number.
 - Android: Capacitor shell `android/` (added 2026-11-03, same id), `android.yml` builds the `.aab` on `ubuntu-latest` (JDK 21);
   first run 41663334270 green, unsigned until the upload-key secrets are loaded. Not yet in the Play Console; `docs/google-play.md`
   is the ordered plan (Jordan: account, first manual upload, service account, RevenueCat Play key, 12-tester closed test).
@@ -150,6 +150,9 @@ Without Supabase values the app runs on-device only. Dev mock backend: `localSto
   correct" on macOS) — write it with Node (`docs/app-store.md` §3). App Store Connect Issuer ID is the UUID on the
   **Team Keys** page; Individual keys have none.
 - First Actions run on a new repo fails if deploy-pages runs before Pages is enabled; re-run failed jobs.
+- An iOS job that ends "cancelled" after exactly 15 minutes with no steps is GitHub having no macOS runner (annotation: "The job was not
+  acquired by Runner of type hosted"; macOS arm64 capacity notice). Nothing is wrong with the code: dispatch again later. Pushes and manual
+  uploads now use separate concurrency groups so a push-triggered compile cannot cancel an upload (it did, 2026-12-16).
 - RevenueCat webhook pasted in the Supabase dashboard editor once got doubled ("Identifier 'json' already declared").
 
 ## Land data reference (all public, keyless, CORS-checked 2026-10)
