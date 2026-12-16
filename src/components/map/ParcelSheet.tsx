@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ArrowSquareOut, CopySimple, CrosshairSimple, EnvelopeSimple, Lock, MapPin, Plus } from '@phosphor-icons/react'
+import { ArrowSquareOut, CopySimple, CrosshairSimple, Cube, EnvelopeSimple, Lock, MapPin, Plus } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 import { addWaypoint, liveWaypointsOfTypes, updateWaypoint } from '../../lib/db'
 import type { Parcel } from '../../lib/parcels'
@@ -29,7 +29,7 @@ function keepPhone(key: string, phone: string) {
   }
 }
 
-export default function ParcelSheet({ parcel, onClose, onCenter, onLetter, onSaved, onRejectSource, alsoHere = [] }: { parcel: Parcel | null; alsoHere?: string[]; onClose: () => void; onCenter: (p: Parcel) => void; onLetter: (t: LetterTarget) => void; onSaved: (waypointId: number) => void; onRejectSource?: (sourceId: string) => void }) {
+export default function ParcelSheet({ parcel, onClose, onCenter, onLetter, onSaved, onRejectSource, onGround3D, alsoHere = [] }: { parcel: Parcel | null; alsoHere?: string[]; onClose: () => void; onCenter: (p: Parcel) => void; onLetter: (t: LetterTarget) => void; onSaved: (waypointId: number) => void; onRejectSource?: (sourceId: string) => void; onGround3D?: (p: Parcel) => void }) {
   const { toast, pro, openPro } = useApp()
   const [picking, setPicking] = useState(false)
   const pins = useLiveQuery(() => liveWaypointsOfTypes(['stand', 'blind', 'access', 'food', 'other']), [])
@@ -101,6 +101,11 @@ export default function ParcelSheet({ parcel, onClose, onCenter, onLetter, onSav
             <Button size="sm" onClick={() => setPicking((v) => !v)}>
               <MapPin size={15} /> Save to pin
             </Button>
+            {onGround3D && (
+              <Button size="sm" onClick={() => (pro ? onGround3D(p) : openPro('ground3d'))} aria-label="View this parcel in 3D">
+                {pro ? <Cube size={15} /> : <Lock size={15} />} 3D
+              </Button>
+            )}
             <Button size="sm" variant="ghost" onClick={() => onCenter(p)} aria-label="Center on parcel">
               <CrosshairSimple size={16} />
             </Button>

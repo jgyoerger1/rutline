@@ -51,7 +51,9 @@ export default defineConfig(({ command }) => ({
             urlPattern: ({ url }) =>
               url.hostname.endsWith('arcgisonline.com') ||
               url.hostname === 'ibasemaps-api.arcgis.com' ||
-              url.hostname.endsWith('nationalmap.gov'),
+              url.hostname.endsWith('nationalmap.gov') ||
+              // Elevation tiles for the 3D ground model (src/lib/ground3d.ts), so a model built once works offline
+              (url.hostname === 's3.amazonaws.com' && url.pathname.startsWith('/elevation-tiles-prod/')),
             handler: 'CacheFirst',
             options: { cacheName: 'tiles', expiration: { maxEntries: 20000, maxAgeSeconds: 60 * 60 * 24 * 120 }, cacheableResponse: { statuses: [0, 200] } },
           },

@@ -12,7 +12,7 @@ personal contact details. Business case lives in a separate private repo (rutlin
   `jgyoerger1.github.io/rutline` redirects there. Privacy/support pages: `public/privacy.html`, `public/support.html`.
 - iOS: Capacitor shell, bundle id `com.jordanyoerger.rutline`, iPhone only. In **TestFlight** (1.0.0 first upload
   2026-10-25; 1.1.0 uploaded 2026-10-28 with in-app purchase; 1.1.1, 1.1.2 and 1.1.3 uploaded 2026-10-30; 1.1.4 and 1.1.5 (first build with the Esri key) uploaded 2026-11-01; **1.1.6** (keyboard fix: Keyboard resize 'native', sign-in and sheet fields stay above the keyboard) uploaded 2026-11-04). **App Store version 1.0 (build 51 = 1.1.6) with the Rutline Pro subscription APPROVED by App Review, submission of 2026-11-16; Manual release, so it goes live when Jordan clicks Release This Version in App Store Connect.** The next store version must be numbered above 1.0 (use the package.json version).
-- Version lives in `package.json` (`1.1.6`); iOS build number = GitHub Actions run number.
+- Version lives in `package.json` (`1.2.0`, the 3D ground release; not yet uploaded); iOS build number = GitHub Actions run number.
 - Android: Capacitor shell `android/` (added 2026-11-03, same id), `android.yml` builds the `.aab` on `ubuntu-latest` (JDK 21);
   first run 41663334270 green, unsigned until the upload-key secrets are loaded. Not yet in the Play Console; `docs/google-play.md`
   is the ordered plan (Jordan: account, first manual upload, service account, RevenueCat Play key, 12-tester closed test).
@@ -24,7 +24,7 @@ Free app + **Rutline Pro**, $19.99 for 12 months.
 - Web: Stripe Payment Link (one-time 12-month pass) -> `supabase/functions/stripe-webhook` writes `entitlements.pro_until`.
 - iOS: StoreKit via RevenueCat (`src/lib/iap.ts`), auto-renewable yearly product `rutline_pro_year`, entitlement
   `rutline_pro`, webhook `supabase/functions/revenuecat-webhook`. The native build must never show the Stripe link (Apple 3.1.1).
-- Pro gates (`src/lib/pro.ts`, `ProFeature`): slope + 5 ft contours (hillshade stays FREE), landowner details
+- Pro gates (`src/lib/pro.ts`, `ProFeature`): slope + 5 ft contours (hillshade stays FREE), **3D ground** (a parcel as a relief model with pins, trails, sun and scent cone: `map/Ground3DView.tsx` + `map/ground3d/scene.ts`, three.js in its own lazy chunk, data from `lib/ground3d.ts`; opened from the parcel sheet's 3D button), landowner details
   (owner/mailing/phone) + permission letter, offline areas, blood light beyond 5 camera-minutes/day, HuntCast beyond
   `FREE_FORECAST_DAYS` (2), Trophy Center, field guide beyond field-dressing, camps.
 - **Right now Pro is open to everyone on the web** via repo variable `VITE_PRO_PREVIEW=1` (friends test outside
@@ -38,14 +38,14 @@ Vite 8 + React 19 + TypeScript 7 + Tailwind 4 + Framer Motion + Phosphor icons +
 Dexie (IndexedDB) + SunCalc + vite-plugin-pwa; Supabase (optional backend); Capacitor 8 with SPM (no CocoaPods).
 
 - `src/App.tsx`, `src/components/` — views: `map/` (MapView, ParcelLayer/Sheet, LetterSheet, LandownerContact,
-  TerrainLayer, OverlayLayer, OfflineSheet, GoToSheet), `weather/`, `huntcast/`, `tracker/` (blood light),
+  TerrainLayer, OverlayLayer, OfflineSheet, GoToSheet, Ground3DView + ground3d/scene.ts), `weather/`, `huntcast/`, `tracker/` (blood light),
   `guide/` (scrollytelling field guide engine: ScrollGuide.tsx + diagram.tsx; one `<topic>.ts` + Diagram + Guide
   per installment, registry in FieldGuideView), `trophies/`, `pro/`, `more/` (account, camps, custom parcel source),
   `Splash.tsx`, `motion.tsx` (motion primitives + Wordmark).
 - `src/lib/` — `db.ts` (Dexie `rutline`, all UI reads via `live*` helpers that hide tombstones), `sync.ts`,
   `cloud/` (supabase | mock backend), `camps.ts`, `pro.ts`, `iap.ts`, `huntcast.ts` + `rut.ts` (model),
   `weather.ts` (Open-Meteo), `parcels.ts` + `parcelRegistry.ts` + `parcelDiscovery.ts`, `overlays.ts` +
-  `publicLand.ts` + `huntUnits.ts`, `basemaps.ts` + `offline.ts`, `score.ts` + `scoreCard.ts`, `native.ts`.
+  `publicLand.ts` + `huntUnits.ts`, `basemaps.ts` + `offline.ts` + `ground3d.ts` (elevation grid and satellite drape for the 3D model), `score.ts` + `scoreCard.ts`, `native.ts`.
 - `supabase/schema.sql` (idempotent; tables with jsonb `data`, RLS, photos bucket, camps RPCs, `entitlements`),
   `supabase/functions/{stripe-webhook,revenuecat-webhook,score-buck}`, `supabase/README.md` (full setup §1-§9).
 - `ios/` Xcode project (committed, ~18 MB), `android/` Gradle project (committed, ~650 KB; `app/src/main/assets/public` is
@@ -142,7 +142,10 @@ Without Supabase values the app runs on-device only. Dev mock backend: `localSto
   `NODE_ENV=development npx vite build` (`--mode development` alone does not flip DEV).
 - The Claude browser pane cannot register service workers; test offline/SW in headless Chrome/Edge over CDP,
   and send network emulation to the service_worker target too.
-- suncalc 2.x is ESM with named exports (`import * as SunCalc`).
+- suncalc 2.x is ESM with named exports (`import * as SunCalc`); `getTimes` fields are `Date | null`.
+- 3D ground: elevation is Terrarium tiles (`s3.amazonaws.com/elevation-tiles-prod`, keyless, CORS-open, 3DEP-derived; cached by the SW `tiles` route); the drape
+  stitches the map's Esri tiles through a canvas, which needs CORS on the tile host (it has it; without it the view falls back to Layers/Contours).
+  CSS2D labels hang off grandchildren of the group, so clear() never removes their DOM: remove the elements by hand (it multiplied labels once).
 - p12 password files written by a shell redirect can carry a trailing CR that OpenSSL bakes in ("passphrase not
   correct" on macOS) — write it with Node (`docs/app-store.md` §3). App Store Connect Issuer ID is the UUID on the
   **Team Keys** page; Individual keys have none.

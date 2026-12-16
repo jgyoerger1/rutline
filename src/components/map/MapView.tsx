@@ -26,6 +26,7 @@ import OfflineSheet from './OfflineSheet'
 import GoToSheet, { type GoTo } from './GoToSheet'
 import type { BBox } from '../../lib/parcels'
 import ParcelSheet from './ParcelSheet'
+import Ground3DView from './Ground3DView'
 import { rejectDiscovered } from '../../lib/parcelDiscovery'
 import WaypointSheet from './WaypointSheet'
 
@@ -89,6 +90,7 @@ export default function MapView({ active }: { active: boolean }) {
   settingsRef.current = settings
   const onParcelStatus = useCallback((s: ParcelStatus) => setParcelStatus(s), [])
   const [parcelReload, setParcelReload] = useState(0)
+  const [ground3d, setGround3d] = useState<Parcel | null>(null)
   const { fix, error: geoError } = useWatchPosition(watch)
   const mapRef = useRef<L.Map | null>(null)
 
@@ -691,8 +693,10 @@ export default function MapView({ active }: { active: boolean }) {
 
       <WaypointSheet waypoint={selected} me={fix} windDir={now?.windDir} onClose={() => setSelectedId(null)} onLetter={(t) => setLetter(t)} />
 
+      {ground3d && <Ground3DView parcel={ground3d} windDir={now?.windDir} windMph={now?.windMph} onClose={() => setGround3d(null)} />}
       <ParcelSheet
         parcel={selectedParcel}
+        onGround3D={(p) => setGround3d(p)}
         alsoHere={
           selectedParcel && (settings.publicOn || settings.unitsOn)
             ? (() => {

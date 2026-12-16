@@ -61,6 +61,7 @@ HUNTCAST
 
 AFTER THE SHOT
 • Blood light: the camera brightens blood on the ground while you track.
+• 3D ground: your property as a relief model with every stand, the sun and your scent on the real terrain.
 • A field guide for field dressing, judging a buck on the hoof and scoring the rack, with a score sheet that does the math.
 
 CAMPS
@@ -69,7 +70,7 @@ CAMPS
 Pins, trails and photos save on your phone with no account, and work with no signal. Sign in to back them up, carry them to a new phone and share them into camps.
 
 RUTLINE PRO
-Pro unlocks slope and 5-foot contours, landowner details and a written permission letter, offline map areas, unlimited blood light, the full HuntCast forecast, Trophy Center, the whole field guide and camps. Property lines, hillshade and the two-day forecast stay free.
+Pro unlocks slope and 5-foot contours, a 3D relief model of any parcel with your stands and the wind on it, landowner details and a written permission letter, offline map areas, unlimited blood light, the full HuntCast forecast, Trophy Center, the whole field guide and camps. Property lines, hillshade and the two-day forecast stay free.
 
 Rutline Pro is an auto-renewing subscription: $19.99 per year, charged to your Apple ID when you confirm the purchase. It renews at the same price unless you cancel at least 24 hours before the year ends. Manage or cancel it any time in Settings › Apple ID › Subscriptions.
 Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -104,6 +105,12 @@ Rutline's first App Store release.
 • Blood light for tracking after the shot
 • Field guide and rack score sheet
 • Camps for sharing a map with your hunting partners
+```
+
+**What's New in This Version** (1.2.0, paste when the next version is created):
+
+```
+3D ground (Pro): see your property as a relief model with every stand and trail on the real terrain, the sun for any hour of the day, and where your scent carries from a stand. Tap a parcel, then 3D.
 ```
 
 **Screenshots** (Previews and Screenshots): upload the ten captioned PNGs in `store/screenshots/6.3-captioned/`
@@ -219,6 +226,7 @@ HUNTCAST
 
 AFTER THE SHOT
 • Blood light: the camera brightens blood on the ground while you track.
+• 3D ground: your property as a relief model with every stand, the sun and your scent on the real terrain.
 • A field guide for field dressing, judging a buck on the hoof and scoring the rack, with a score sheet that does the math.
 
 CAMPS
@@ -227,7 +235,7 @@ CAMPS
 Pins, trails and photos save on your phone with no account, and work with no signal. Sign in to back them up, carry them to a new phone and share them into camps.
 
 RUTLINE PRO
-Pro unlocks slope and 5-foot contours, landowner details and a written permission letter, offline map areas, unlimited blood light, the full HuntCast forecast, Trophy Center, the whole field guide and camps. Property lines, hillshade and the two-day forecast stay free.
+Pro unlocks slope and 5-foot contours, a 3D relief model of any parcel with your stands and the wind on it, landowner details and a written permission letter, offline map areas, unlimited blood light, the full HuntCast forecast, Trophy Center, the whole field guide and camps. Property lines, hillshade and the two-day forecast stay free.
 
 Rutline Pro is an auto-renewing subscription: $19.99 per year, charged to your Google account when you confirm the purchase. It renews at the same price unless you cancel at least 24 hours before the year ends. Manage or cancel it any time in the Play Store app under Payments and subscriptions.
 

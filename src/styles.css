@@ -127,6 +127,13 @@ body {
 @keyframes dash-flow { to { stroke-dashoffset: -24; } }
 .rut-line { stroke-dasharray: 6 7; animation: dash-flow 1.8s linear infinite; }
 
+/* 3D ground (map/Ground3DView): pin labels drawn by CSS2DRenderer over the WebGL canvas */
+.g3d-stage canvas { display: block; touch-action: none; }
+.g3d-label { font: 500 12px/1 var(--font-sans, 'Geist Variable', system-ui, sans-serif); color: var(--color-bone-50); background: rgba(15, 17, 16, 0.82); border: 1px solid rgba(242, 237, 226, 0.1); padding: 5px 9px; border-radius: 999px; white-space: nowrap; transform: translateY(-16px); display: inline-flex; gap: 7px; align-items: center; }
+.g3d-label b { font: 500 10px/1 var(--font-mono, 'Geist Mono Variable', ui-monospace, monospace); color: var(--color-ember-400); letter-spacing: 0.08em; }
+.g3d-label.on { border-color: var(--color-ember-500); box-shadow: 0 0 0 3px rgba(232, 112, 44, 0.2); }
+.g3d-label.dim { opacity: 0.55; }
+
 /* Tracker scan sweep */
 /* top, not translateY: the line is 1 px tall, so a percentage translate never moved it */
 @keyframes scan { from { top: -1%; } to { top: 101%; } }
